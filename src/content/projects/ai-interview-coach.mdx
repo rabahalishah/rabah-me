@@ -1,0 +1,47 @@
+---
+title: AI Interview Coach
+description: A mobile app that records practice interviews, transcribes them and coaches you on how to improve.
+discipline: Client work / Mobile app
+order: 1
+technologies:
+  [
+    React Native,
+    Expo,
+    Node.js,
+    TypeScript,
+    Express,
+    PostgreSQL,
+    Prisma,
+    AssemblyAI,
+    OpenAI,
+    AWS S3,
+  ]
+repositoryURL: https://github.com/rabahalishah/ai-interview-coach-mobile-app
+liveURL: https://youtu.be/aVHCxvGy3M4
+liveLabel: Watch the demo
+coverImage: ./images/ai-interview-coach.png
+---
+
+AI Interview Coach is a full-stack mobile app built for a client. Users record or upload a practice interview, then get a transcript, a score and feedback on what to improve.
+
+## Transcribing long recordings
+
+The app integrates AssemblyAI for transcription, so it can handle recordings up to 10 hours long.
+
+## What it does
+
+- **Recording:** Captures interviews on the phone, or accepts an uploaded audio file.
+- **AI coaching:** Analyzes each transcript with GPT and returns scores, insights and areas to improve.
+- **Skill breakdown:** Charts clarity, confidence, tone, enthusiasm and specificity.
+- **Session history:** Keeps every session with its score, audio and transcript.
+- **Personal context:** Reads the user’s resume and target role to tailor the feedback.
+
+![Resume upload and session history screens](./images/ai-interview-coach-screens.png)
+
+## Behind the app
+
+- A Node.js and TypeScript API built with Express, with PostgreSQL and Prisma for data and AWS S3 for files.
+- Sign-in with email or Google, and password reset by one-time code.
+- Free and paid plans with monthly usage limits.
+- Rate limiting, abuse detection and data isolation for each user.
+- Unit, integration and property-based tests.

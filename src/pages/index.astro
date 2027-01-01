@@ -1,0 +1,130 @@
+---
+import Hero from '@/components/home/Hero.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const services = [
+  {
+    title: 'AI systems',
+    text: 'Agentic workflows and AI-powered pipelines that take over repetitive work, and stay affordable to run.',
+  },
+  {
+    title: 'Full-stack products',
+    text: 'Web and mobile apps, from responsive React interfaces to Node.js, NestJS and Django services.',
+  },
+  {
+    title: 'Data pipelines',
+    text: 'Pipelines that turn raw, complex data into formats people and systems can use.',
+  },
+  {
+    title: 'On-premises solutions',
+    text: 'Secure deployments on a company’s own infrastructure, from planning to rollout.',
+  },
+];
+
+const values = [
+  {
+    title: 'Ownership',
+    text: 'I take features from design through to deployment.',
+  },
+  {
+    title: 'Excellence',
+    text: 'I hold my work to a high standard, including the parts nobody sees.',
+  },
+  {
+    title: 'Trust',
+    text: 'I do what I say I will, and speak up early when something changes.',
+  },
+  {
+    title: 'Adding real value',
+    text: 'I build what solves the problem, not just what was asked for.',
+  },
+  {
+    title: 'Open source',
+    text: 'When something I build proves useful, I share it.',
+  },
+  {
+    title: 'Teaching',
+    text: 'I write and teach to help the next generation of engineers.',
+  },
+];
+---
+
+<BaseLayout>
+  <Hero />
+
+  <section id="about" class="bg-white py-24 lg:py-36">
+    <div class="site-grid gap-y-8">
+      <h2 class="title-rule text-4xl lg:col-span-2 lg:col-start-2">Who I am</h2>
+      <div class="mt-8 lg:col-span-3 lg:col-start-4 lg:mt-0">
+        <p class="text-2xl leading-normal text-ink">
+          I am a product engineer who loves the whole job, getting on calls with
+          clients, understanding their requirements, challenging assumptions,
+          consulting on the right approach, and building, testing, deploying,
+          and maintaining the solution.
+        </p>
+        <p class="mt-6">
+          I am what you could call an accidental software engineer. I started my
+          education with a Bachelor’s degree in Mechanical Engineering, and all
+          it took was one Fundamentals of Programming course to spark a
+          curiosity that eventually turned into a full-time career.
+        </p>
+        <p class="mt-6">
+          I kick-started my career with a US-based AI-powered health tech
+          startup. Being part of their core platform team, I got the opportunity
+          to wear more than one hat at work (this was the best part). From
+          creating Linear tickets, fixing bugs, and optimizing
+          front-end/back-end, handling deployments on cloud to configuring an
+          in-house open-source firewall alongside an Active Directory Domain
+          Controller to centralize identity management and strengthen office
+          network security following ISO27001 protocols, these experiences
+          helped me become a proven engineer who can take ownership end to end.
+        </p>
+        <p class="mt-6">
+          As a self-taught engineer, technology has always fascinated me,
+          regardless of the domain. Whether it’s designing a data pipeline,
+          building a full-stack product, integrating AI into an existing
+          workflow, deploying services to the cloud, or exploring an unfamiliar
+          technical domain, I like getting to the root of things rather than
+          settling for surface-level solutions.
+        </p>
+        <p class="mt-6">
+          Outside work, I do powerlifting in the 74 kg weight category. I love
+          teaching, and I can talk for hours about tech, fitness, diet and
+          nutrition, cars, bikes, or even tortoises :)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 lg:py-36">
+    <div class="site-grid">
+      <h2 class="title-rule text-4xl lg:col-span-5 lg:col-start-2">
+        What I do
+      </h2>
+      <ul class="mt-14 grid gap-12 sm:grid-cols-2 lg:col-span-5 lg:col-start-2">
+        {services.map(({ title, text }) => (
+          <li class="border-t border-ink pt-6">
+            <h3 class="text-xl">{title}</h3>
+            <p class="mt-3">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-white py-24 lg:py-36">
+    <div class="site-grid">
+      <h2 class="title-rule text-4xl lg:col-span-2 lg:col-start-2">
+        What I value
+      </h2>
+      <dl class="mt-12 lg:col-span-3 lg:col-start-4 lg:mt-0">
+        {values.map(({ title, text }) => (
+          <div class="border-b border-line py-8 first:pt-0 sm:grid sm:grid-cols-[14rem_1fr] sm:items-baseline sm:gap-8">
+            <dt class="text-2xl font-bold tracking-tight text-ink">{title}</dt>
+            <dd class="mt-2 sm:mt-0">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

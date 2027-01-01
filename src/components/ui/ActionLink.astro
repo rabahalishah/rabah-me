@@ -1,0 +1,53 @@
+---
+import Arrow from './Arrow.astro';
+
+interface Props {
+  /** Omit to render a submit button. */
+  href?: string;
+  /** Point the arrow backwards. */
+  back?: boolean;
+  class?: string;
+}
+
+const { href, back = false, class: className } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag href={href} class:list={['action', className]}>
+  <span>
+    <slot />
+  </span>
+  <Arrow class={back ? '-scale-x-100' : ''} />
+</Tag>
+
+<style>
+  .action {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    height: 2.875rem;
+    padding-inline: 1.375rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* A disc behind the first letters that widens into a pill. */
+  .action::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 2.875rem;
+    border-radius: 2rem;
+    background: color-mix(in srgb, currentColor 11%, transparent);
+    transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .action:is(:hover, :focus-visible)::before {
+    width: 100%;
+  }
+</style>

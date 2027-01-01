@@ -1,0 +1,34 @@
+---
+title: sur.plus
+description: A B2B platform that connects companies with surplus goods to the NGOs that need them.
+discipline: Client work / B2B platform
+role: Full-Stack Software Engineer
+period: Nov 2026 – Dec 2026
+order: 0
+technologies:
+  [
+    Next.js,
+    React,
+    TypeScript,
+    Tailwind CSS,
+    Supabase (PostgreSQL),
+    Stripe,
+    Resend,
+    Cloudflare Workers,
+  ]
+liveURL: https://dev.surpluspurpose.com/login
+coverImage: ./images/sur-plus.png
+---
+
+sur.plus connects companies that have surplus goods with NGOs that need them, and documents each donation for impact and CSRD reporting. I worked across the database, API and UI to build the core donation workflow, from listing goods to signed proof of handover.
+
+## What I built
+
+- **Donation workflow:** Built multi-item donation cases with a confirmation gate, allocation of items to NGOs, and tracking of partial deliveries.
+- **Handover proof:** Built handover records with signed photo proof for each part-delivery.
+- **Payments:** Extended Stripe billing to monthly and yearly subscriptions by card, SEPA or invoice, including plan changes, cancellations and webhook-based syncing.
+- **Notifications:** Built an in-app notification hub with read state, email preferences and scheduled email delivery through Resend.
+- **Accounts and goods:** Delivered self-service account editing and deletion, plus editing and withdrawal of goods with category-specific validation.
+- **Database:** Wrote 18 PostgreSQL migrations and 11 database test suites, and repaired schema drift in production.
+- **Deployment:** Set up the Next.js app to run on Cloudflare Workers.
+- **UX and localization:** Completed a full German/English pass and turned client testing feedback into clearer forms, drafts and onboarding.

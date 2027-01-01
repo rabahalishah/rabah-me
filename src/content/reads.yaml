@@ -1,0 +1,32 @@
+# `cover` is a path relative to this file. `read` and `note` are optional.
+- id: clean-code
+  type: book
+  title: 'Clean Code: A Handbook of Agile Software Craftsmanship'
+  author: Robert C. Martin
+  cover: ../assets/books/clean-code.jpg
+  url: https://www.goodreads.com/book/show/3735293-clean-code
+- id: mastery
+  type: book
+  title: 'Mastery: The Keys to Success and Long-Term Fulfillment'
+  author: George Leonard
+  cover: ../assets/books/mastery.jpg
+  url: https://www.goodreads.com/book/show/81940.Mastery
+
+- id: how-to-fix-any-bug
+  type: article
+  title: How to Fix Any Bug
+  author: Dan Abramov
+  url: https://overreacted.io/how-to-fix-any-bug/
+  note: A step-by-step way to track down a bug, starting with a reliable way to reproduce it.
+- id: a-complete-guide-to-useeffect
+  type: article
+  title: A Complete Guide to useEffect
+  author: Dan Abramov
+  url: https://overreacted.io/a-complete-guide-to-useeffect/
+  note: A deep dive into how React effects work, and why they aren’t lifecycle methods.
+- id: how-much-are-people-willing-to-bet
+  type: article
+  title: How Much Are People Willing to Bet on You?
+  author: Arpit Bhayani
+  url: https://arpit.substack.com/p/how-much-are-people-willing-to-bet
+  note: On building credibility at work by delivering results consistently.

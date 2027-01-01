@@ -1,0 +1,36 @@
+---
+title: useSecureLocalStorage
+description: A type-safe React hook that encrypts state before saving it in the browser.
+discipline: Open source / npm package
+order: 11
+technologies: [TypeScript, React, Rollup]
+repositoryURL: https://github.com/rabahalishah/useSecureLocalStorage
+liveURL: https://www.npmjs.com/package/secure-local-storage-hook
+coverImage: ./images/use-secure-local-storage.png
+---
+
+`useSecureLocalStorage` works like React’s `useState`, but the state is encrypted, typed and still there after a reload. It is published on npm as `secure-local-storage-hook` and builds on `react-secure-storage`.
+
+## What it does
+
+- Encrypts data before it is written to local storage.
+- Supports your own TypeScript types, for storing and reading.
+- Keeps state across page reloads.
+- Returns the most recent stored value.
+
+## Using it
+
+```sh
+npm i secure-local-storage-hook
+```
+
+```tsx
+import useSecureLocalStorage from 'secure-local-storage-hook';
+
+type User = { name: string; age: number };
+
+const [user, setUser] = useSecureLocalStorage<User>('user', {
+  name: 'John Doe',
+  age: 30,
+});
+```
