@@ -1,0 +1,59 @@
+# `type` is degree or course. Lowest `order` first.
+# `logo` is a path relative to this file.
+- id: nust
+  type: degree
+  order: 1
+  title: Bachelor of Engineering
+  provider: National University of Sciences & Technology (NUST)
+  logo: ../assets/logos/nust.png
+  url: https://nust.edu.pk/
+  location: Islamabad, Pakistan
+  start: '2020-06'
+  end: '2024-06'
+- id: code-in-place
+  type: course
+  order: 2
+  title: Section Leader, Code in Place 2025
+  provider: Stanford University
+  logo: ../assets/logos/stanford.png
+  url: https://www.linkedin.com/feed/update/urn:li:activity:7334880810560294912/
+- id: react-complete-guide
+  type: course
+  order: 3
+  title: React – The Complete Guide
+  provider: Udemy
+  instructor: Maximilian Schwarzmüller
+  logo: ../assets/logos/udemy.png
+  url: https://www.udemy.com/course/react-the-complete-guide-incl-redux/
+- id: nodejs-bootcamp
+  type: course
+  order: 4
+  title: Complete Node.js Bootcamp
+  provider: Udemy
+  instructor: Jonas Schmedtmann
+  logo: ../assets/logos/udemy.png
+  url: https://www.udemy.com/course/nodejs-express-mongodb-bootcamp/
+- id: web-developer-bootcamp
+  type: course
+  order: 5
+  title: 'The Complete Web Developer Bootcamp: Zero to Mastery'
+  provider: Udemy
+  instructor: Andrei Neagoie
+  logo: ../assets/logos/udemy.png
+  url: https://zerotomastery.io/courses/coding-bootcamp/
+- id: python-developer
+  type: course
+  order: 6
+  title: 'The Complete Python Developer: Zero to Mastery'
+  provider: Udemy
+  instructor: Andrei Neagoie
+  logo: ../assets/logos/udemy.png
+  url: https://www.udemy.com/course/complete-python-developer-zero-to-mastery/
+- id: linux
+  type: course
+  order: 7
+  title: Introduction to Linux Operating System
+  provider: freeCodeCamp
+  instructor: Joshua Lacy
+  logo: ../assets/logos/freecodecamp.png
+  url: https://www.youtube.com/watch?v=ROjZy1WbCIA

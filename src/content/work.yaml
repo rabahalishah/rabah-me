@@ -1,0 +1,167 @@
+# One entry per company, listed by its most recent role. Roles run newest first.
+# `type` appears in brackets after the title. `logo` is relative to this file.
+- id: estreevo
+  company: Estreevo
+  logo: ../assets/logos/estreevo.png
+  url: https://www.estreevo.com
+  location: United Kingdom
+  roles:
+    - title: Founding Engineer
+      start: '2026-10'
+      summary: Building Estreevo, the next generation of property management operations. Estreevo is an AI-native property management platform for your whole portfolio. Simply tell Estreevo what needs to be done and it gets on with the work. As founding engineer, I’m designing and building the product end to end (architecture, database, API, frontend and deployment).
+      highlights:
+        - Built the platform from scratch with NestJS, Next.js, TypeScript, Prisma and PostgreSQL (Supabase), covering 150+ data models and ~450 API endpoints.
+        - Designed multi-tenant security, combining PostgreSQL RLS with role-based permissions and access scoped by branch or assigned property.
+        - 'Delivered the full lettings journey: listings, enquiries, viewings, applications, referencing, tenancies, deposits, renewals and notices.'
+        - Turned UK housing law into product rules, including the Renters’ Rights Act, deposit caps, EPC/MEES, HMO licensing and Section 20 consultations.
+        - Built block management with service charge budgets, cost apportionment, demands, reserve funds and leaseholder registers.
+        - Built inspections, documents and calendar modules, with photo capture, legal holds, e2e-tested access controls and appointment clash warnings.
+        - Fixed database pool exhaustion that was causing API failures under concurrent load, by redesigning how transactions use connections.
+        - 'Set up quality and delivery: 1,700+ automated backend tests, CI with isolated test databases, and deployment on Railway and Vercel.'
+        - 'Currently building the maintenance module: issue triage, SLA and hazard tracking, contractor job requests and no-login contractor pages.'
+      technologies:
+        [
+          NestJS,
+          Next.js,
+          TypeScript,
+          Prisma,
+          PostgreSQL,
+          Supabase,
+          Railway,
+          Vercel,
+        ]
+- id: xylexa
+  company: Xylexa Inc.
+  logo: ../assets/logos/xylexa.png
+  url: https://xylexa.ai
+  location: Islamabad, Pakistan
+  roles:
+    - title: Software Engineer
+      start: '2024-06'
+      highlights:
+        - Designed and implemented pipelines to transform AI-generated medical imaging data into clinically usable formats (DICOM → NRRD, segmentation, STL), enabling downstream workflows for analysis and visualization.
+        - Enabled 3D visualization workflows in 3D Slicer for surgical planning, improving accessibility of AI outputs for clinicians.
+        - Developed artery analysis tools including centerline extraction and measurement, supporting accurate vessel assessment for clinical decision-making.
+        - Collaborated closely with AI engineers and domain experts (radiologists/surgeons) to translate complex clinical requirements into scalable technical solutions.
+        - Refactored a monorepo and developed new modules, significantly improving code maintainability and development velocity.
+        - Built a reporting module that reduced radiologist reporting time by ~80%, integrating analytics (Mixpanel) to track performance improvements.
+        - Automated CI/CD pipelines using Bitbucket, reducing deployment time from 30 minutes to 5 minutes.
+        - Enforced strict TypeScript practices, reducing runtime bugs and improving debugging efficiency across the codebase.
+        - Optimized frontend performance using React Query for caching and improved study search functionality, reducing latency by ~10%.
+      sections:
+        - title: Infrastructure, Networking & Security
+          highlights:
+            - Collaborated with the engineering team to design and deploy an on-premises OPNsense firewall, replacing an existing third-party Airtel firewall solution and reducing recurring infrastructure costs.
+            - Configured firewall rules, network security policies, and traffic management to strengthen internal network security while bringing greater control over the organization’s network infrastructure.
+            - Architected and deployed the organization’s centralized domain infrastructure from the ground up using Windows Server 2025 and Active Directory Domain Services (AD DS).
+            - Configured DNS, DHCP, and Group Policy Objects (GPOs) to centralize authentication, network configuration, security policies, and endpoint management.
+            - Designed the Active Directory organizational unit (OU) hierarchy and centralized user and group structures, establishing consistent identity, access, and resource management across the organization.
+            - Integrated Windows and Linux workstations into the Active Directory domain, enabling centralized identity management across a heterogeneous operating system environment.
+            - Established foundational IT security and access management controls to support organizational governance and ISO 27001 security requirements.
+      technologies:
+        [
+          React,
+          TypeScript,
+          React Query,
+          Python,
+          Django,
+          DICOM,
+          3D Slicer,
+          Keycloak,
+          Mixpanel,
+          Bitbucket,
+          OPNsense,
+          Windows Server,
+          Active Directory,
+        ]
+    - title: Associate Software Engineer
+      type: Contract
+      start: '2023-09'
+      end: '2024-06'
+      highlights:
+        - Developed “Xylexa Portal”, a project and team management tool, under the supervision of senior software engineers.
+        - Initiated the project from the company’s concept, handling wireframing, prototyping, and UI/UX design in Figma.
+        - Responsible for front-end development using React, Tailwind CSS, JavaScript, TypeScript, CSS, and HTML.
+        - Adhered to international best practices for code quality, scalability, and maintainability.
+        - Collaborated with cross-functional teams for seamless integration.
+      technologies: [React, TypeScript, JavaScript, Tailwind CSS, Figma]
+    - title: Software Engineer
+      type: Intern
+      start: '2023-06'
+      end: '2023-09'
+      highlights:
+        - Contributed to XyCAD V3 by developing responsive UI components in React.js, used daily by 30+ radiologists.
+        - Contributed to XyConnect Portal (project and team management tool) from wireframing to development, accelerating feature delivery by ~10%.
+        - Collaborated closely with cross-functional teams for seamless backend integration.
+      technologies: [React, JavaScript]
+- id: robust-craft
+  company: Robust Craft
+  logo: ../assets/logos/robustcraft.png
+  url: https://robustcraft.com
+  location: Remote
+  roles:
+    - title: Full Stack Engineer
+      type: Contract
+      start: '2025-06'
+      end: '2026-11'
+      summary: Built products and AI automation for clients, from a B2B marketplace to a recruitment app.
+      highlights:
+        - Led development of a scalable B2B marketplace from concept to production, architecting modular services, RESTful APIs and optimized relational schemas.
+        - Built a full-stack AI recruitment mobile app with Expo React Native and a type-safe NestJS and Prisma backend.
+        - Engineered agentic AI workflows in n8n and Make.com for real estate firms, automating tenant-owner processes and structured data extraction.
+        - Optimized AI-powered content pipelines, cutting API costs by 82% through caching and backend performance tuning.
+      sections:
+        - title: 'sur.plus: B2B Surplus Donation Platform'
+          href: /projects/sur-plus
+          highlights:
+            - Worked as a full-stack engineer on a B2B platform matching companies’ surplus goods with NGOs.
+            - Built the donation workflow from allocation to signed handover, with tracking of partial deliveries.
+            - Extended Stripe billing to monthly and yearly subscriptions by card, SEPA or invoice.
+            - Built a notification and email system using Next.js, TypeScript, PostgreSQL and Cloudflare Workers.
+      technologies:
+        [
+          React,
+          Node.js,
+          NestJS,
+          Prisma,
+          React Native,
+          Expo,
+          n8n,
+          Make.com,
+          SQL,
+          Next.js,
+          Supabase,
+          Stripe,
+          Cloudflare Workers,
+        ]
+- id: stanford-code-in-place
+  company: Stanford University
+  logo: ../assets/logos/stanford.png
+  url: https://codeinplace.stanford.edu
+  location: United States (Remote)
+  roles:
+    - title: Section Leader
+      type: Volunteer
+      start: '2025-04'
+      end: '2025-06'
+      summary: As a Section Leader for Stanford University’s Code in Place 2025, I volunteered to support learners from around the world in their journey to learn computer science using Python.
+      highlights:
+        - Led a group of students (up to 10) through weekly live sessions.
+        - Taught core programming concepts using engaging examples and personalized guidance.
+        - Reviewed and provided constructive feedback on coding assignments.
+        - Supported students in building confidence and curiosity in computer science.
+      technologies: [Python]
+- id: bytewise
+  company: Bytewise Limited
+  logo: ../assets/logos/bytewise.png
+  url: https://www.linkedin.com/company/bytewiseltd
+  location: Remote
+  roles:
+    - title: DevOps Fellow
+      start: '2024-06'
+      end: '2024-09'
+      highlights:
+        - Completed an intensive DevOps fellowship, mastering CI/CD, Docker and a 10+ hour computer networking course.
+        - Deployed a containerized application, implementing Jenkins pipelines to automate workflows by ~35%.
+        - Collaborated with 20+ peers and mentors, gaining hands-on insights into industry best practices.
+      technologies: [Docker, Jenkins, CI/CD]

@@ -1,0 +1,81 @@
+---
+import ActionLink from '@/components/ui/ActionLink.astro';
+import { site } from '@/config/site';
+
+interface Props {
+  /** Show the invitation to get in touch above the footer line. */
+  invite?: boolean;
+}
+
+const { invite = true } = Astro.props;
+---
+
+<footer class="relative overflow-hidden bg-ink text-white">
+  {invite && (
+    <div class="relative flex flex-col items-center px-6 pt-28 pb-36 text-center">
+      <svg
+        class="pointer-events-none absolute top-12 left-0 w-[32vw] max-w-lg -translate-x-px opacity-25"
+        viewBox="0 0 360 420"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <circle cx="0" cy="360" r="359" />
+      </svg>
+      <div class="relative">
+        <span class="hatch" aria-hidden="true" />
+        <h2 class="relative text-4xl text-white sm:text-5xl">
+          Let’s work together.
+        </h2>
+      </div>
+      <p class="relative mt-4">
+        Have a problem worth solving? Tell me about it.
+      </p>
+      <div class="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-4">
+        <ActionLink href="/contact">Say hello</ActionLink>
+        <ActionLink href={site.bookingURL}>Book a 30-min call</ActionLink>
+      </div>
+    </div>
+  )}
+  <div class="relative flex flex-wrap items-center justify-center gap-x-8 gap-y-3 px-6 py-8 font-caption text-sm">
+    <p>
+      © {new Date().getFullYear()} {site.name}
+    </p>
+    <ul class="flex gap-6">
+      {site.social.map(({ label, href }) => (
+        <li>
+          <a href={href} class="hover:underline hover:underline-offset-4">
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  footer :global(h2) {
+    color: white;
+  }
+
+  .hatch {
+    position: absolute;
+    top: 50%;
+    right: -4.5rem;
+    width: 10rem;
+    height: 10rem;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: repeating-linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.32) 0 2px,
+      transparent 2px 10px
+    );
+  }
+
+  @media (width < 40rem) {
+    .hatch {
+      right: -1rem;
+    }
+  }
+</style>

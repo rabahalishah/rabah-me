@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+}
+---
+
+<div class="site-grid pt-24 pb-20 lg:pt-32">
+  <div class="lg:col-span-4 lg:col-start-2">
+    <h1 class="title-rule text-4xl sm:text-5xl">{Astro.props.title}</h1>
+    <p class="mt-6 max-w-xl">
+      <slot />
+    </p>
+  </div>
+</div>

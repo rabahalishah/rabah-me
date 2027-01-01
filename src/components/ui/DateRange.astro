@@ -1,0 +1,15 @@
+---
+import { formatMonth } from '@/lib/date';
+
+interface Props {
+  start: string;
+  /** Omit for a current role. */
+  end?: string | undefined;
+}
+
+const { start, end } = Astro.props;
+---
+
+<time datetime={start}>{formatMonth(start)}</time>
+{' – '}
+{end ? <time datetime={end}>{formatMonth(end)}</time> : 'Present'}

@@ -1,0 +1,138 @@
+---
+import ActionLink from '@/components/ui/ActionLink.astro';
+import { site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contact" invite={false}>
+  <section class="site-grid pt-24 pb-32 lg:pt-32">
+    <div class="lg:col-span-4 lg:col-start-2 xl:col-start-3">
+      <h1 class="text-4xl sm:text-5xl">Get in touch.</h1>
+      <p class="mt-6 max-w-lg">
+        Have a project or a question? Fill this in and your email app will open
+        with the message ready to send.
+      </p>
+
+      <form class="mt-10 max-w-3xl" data-email={site.email}>
+        <div class="field">
+          <label for="name">Name</label>
+          <input
+            id="name"
+            aria-describedby="name-error"
+            name="name"
+            autocomplete="name"
+            required
+          />
+          <p class="error" id="name-error">
+            Enter your name.
+          </p>
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input
+            id="subject"
+            aria-describedby="subject-error"
+            name="subject"
+            required
+          />
+          <p class="error" id="subject-error">
+            Enter a subject.
+          </p>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            aria-describedby="message-error"
+            name="message"
+            rows="4"
+            maxlength="1000"
+            required
+          ></textarea>
+          <p class="error" id="message-error">
+            Enter a message.
+          </p>
+        </div>
+        <div class="mt-10 flex justify-end">
+          <ActionLink>Write email</ActionLink>
+        </div>
+      </form>
+
+      <p class="mt-10">
+        Or write to{' '}
+        <a class="text-link text-ink" href={`mailto:${site.email}`}>
+          {site.email}
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // The site has no backend, so the form hands over to the visitor's email app.
+  const form = document.querySelector<HTMLFormElement>('form[data-email]');
+  // Show the inline messages instead of the browser's own bubble.
+  form?.addEventListener(
+    'invalid',
+    (event) => {
+      event.preventDefault();
+      form.querySelector<HTMLElement>(':invalid')?.focus();
+    },
+    true,
+  );
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = encodeURIComponent(String(data.get('subject')));
+    const body = encodeURIComponent(
+      `${String(data.get('message'))}\n\n${String(data.get('name'))}`,
+    );
+    window.location.href = `mailto:${form.dataset['email']}?subject=${subject}&body=${body}`;
+  });
+</script>
+
+<style>
+  .field {
+    padding-top: 1rem;
+  }
+
+  label {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #8a8a8a;
+    color: var(--color-ink);
+    transition: background 0.3s;
+  }
+
+  :is(input, textarea):focus-visible {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 1px 0 var(--color-ink);
+  }
+
+  :is(input, textarea):user-valid {
+    background: var(--color-valid);
+  }
+
+  :is(input, textarea):user-invalid {
+    border-color: var(--color-invalid);
+  }
+
+  .error {
+    display: none;
+    padding-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--color-invalid);
+  }
+
+  :user-invalid ~ .error {
+    display: block;
+  }
+</style>

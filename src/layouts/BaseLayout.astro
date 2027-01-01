@@ -1,0 +1,64 @@
+---
+import '@/styles/global.css';
+import Seo from '@/components/Seo.astro';
+import { Font } from 'astro:assets';
+import SiteFooter from '@/components/navigation/SiteFooter.astro';
+import SiteNav from '@/components/navigation/SiteNav.astro';
+import { site } from '@/config/site';
+import type { SeoInput } from '@/lib/seo';
+
+interface Props extends SeoInput {
+  /** Include this page's <main> in the Pagefind search index. */
+  searchable?: boolean;
+  theme?: 'light' | 'dark';
+  /** Show the invitation to get in touch in the footer. */
+  invite?: boolean;
+}
+
+const {
+  searchable = false,
+  theme = 'light',
+  invite = true,
+  ...seo
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={site.name}
+      href="/rss.xml"
+    />
+    <Font
+      cssVariable="--font-dm-sans"
+      preload={[{ weight: 400 }, { weight: 700 }]}
+    />
+    <Font cssVariable="--font-roboto" />
+    <Seo {...seo} />
+  </head>
+  <body data-theme={theme} class="flex min-h-svh flex-col">
+    <a
+      href="#main"
+      class="sr-only z-20 bg-ink px-4 py-2 text-white focus:not-sr-only focus:absolute"
+    >
+      Skip to content
+    </a>
+    <div class="site-lines"></div>
+    <SiteNav />
+    <main
+      id="main"
+      class="relative grow"
+      data-pagefind-body={searchable ? '' : undefined}
+    >
+      <slot />
+    </main>
+    <SiteFooter invite={invite} />
+  </body>
+</html>

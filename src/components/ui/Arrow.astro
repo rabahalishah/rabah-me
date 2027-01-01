@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string;
+}
+---
+
+<svg
+  viewBox="0 0 24 12"
+  fill="none"
+  stroke="currentColor"
+  aria-hidden="true"
+  class:list={['w-5 shrink-0', Astro.props.class]}
+>
+  <path d="M0 6h23M17.5 .5 23 6l-5.5 5.5"></path>
+</svg>
